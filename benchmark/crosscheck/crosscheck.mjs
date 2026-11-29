@@ -1,4 +1,4 @@
-// Task 6: kiểm độc lập kết quả benchmark.
+// Kiểm độc lập kết quả benchmark.
 // KHÔNG import benchmark/src/aggregate.js, chỉ dùng thư viện chuẩn của Node.
 // Tính lại từ requests.jsonl, snapshots/*.json, config.json của từng lượt, rồi đối chiếu
 // với summary.json, summary.csv, report_table.md. Lệch thì thoát với mã 1.

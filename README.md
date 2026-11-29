@@ -115,7 +115,7 @@ Phần này dùng để kiểm các số trong `REPORT.md` từ raw log đã com
 
 | Script | Làm gì |
 | --- | --- |
-| `benchmark/crosscheck/crosscheck.mjs` | Kiểm độc lập (Task 6), không dùng chung code với `aggregate.js`. Đọc `requests.jsonl`, `snapshots/before.json`, `snapshots/after.json` và `config.json` của từng lượt, tính lại p95, p50, queries/expiry, `burst_span_ms`, validity, `delta_p95_ms` theo cặp, median và min–max, rồi so với `summary.json`, `summary.csv` và `report_table.md`. |
+| `benchmark/crosscheck/crosscheck.mjs` | Kiểm độc lập, không dùng chung code với `aggregate.js`. Đọc `requests.jsonl`, `snapshots/before.json`, `snapshots/after.json` và `config.json` của từng lượt, tính lại p95, p50, queries/expiry, `burst_span_ms`, validity, `delta_p95_ms` theo cặp, median và min–max, rồi so với `summary.json`, `summary.csv` và `report_table.md`. |
 | `benchmark/src/aggregate.js` | Bộ tổng hợp chính, chính là script chạy ở cuối mỗi lần benchmark. Đọc mọi `<run_id>/` trong thư mục và ghi lại `summary.csv`, `report_table.md`. |
 
 **Cách 1, máy có Node 22 trở lên.** Chạy ở thư mục gốc của repo:
@@ -157,20 +157,19 @@ Các script trong `app/test/` kiểm riêng service và lock, không cần để
 
 ## Cấu trúc
 
-| Đường dẫn | Chủ sở hữu | Nội dung |
-| --- | --- | --- |
-| `app/` | Vượng | service Node.js, hai mode cache |
-| `db/init/` | Vượng | extension, role, schema, seed xác định |
-| `compose.yaml` | Vượng | topology (stanza `benchmark`: Phúc) |
-| `benchmark/` | Phúc | runner (`src/run.js`), tổng hợp (`src/aggregate.js`) |
-| `benchmark/crosscheck/` | Vỹ | kiểm độc lập số official (mục "Kiểm lại số official") |
-| `results/` | Phúc | raw output: `official/` (bộ số trong REPORT), `pilot/` (mặc định khi chạy lại), `pilot-r1/` (pilot máy Phúc), `calibration/` và `calibration-cpus/` (hiệu chỉnh query và `cpus`), `lock-tests/` (test lock mục 10–14) |
-| `CONTRACT.md`, `docs/` | Vỹ | contract, nguồn (`docs/SOURCES.md`), phân tích kết quả (`docs/RESULT-ANALYSIS.md`), checklist pilot |
-| `TALK.md`, `slides.pdf` | Vỹ ghép, cả ba trình bày | link video và người trình bày từng phần; slides dùng trong video |
-| `SELF_ASSESSMENT_REPORT.md`, `AI-LOG.md` | Vỹ | bảng tự chấm; log AI tổng hợp từ `ai/<tên>/AI-LOG.md` |
-| `README.md` | Phúc (mục "Kiểm lại số official": Vỹ; "Test phụ": Vượng) | hướng dẫn chạy, điền môi trường đo |
-| `REPORT.md` | cả ba (mỗi người viết phần của mình), Vỹ ghép | xem `docs/ISSUES.md` |
-| `ai/<tên>/AI-LOG.md` | từng người | log AI riêng của từng người (nguồn của `AI-LOG.md` ở root) |
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `app/` | service Node.js, hai mode cache |
+| `db/init/` | extension, role, schema, seed xác định |
+| `compose.yaml` | topology: `app1`, `app2`, `postgres`, `redis`, `benchmark` (profile `bench`) |
+| `benchmark/` | runner (`src/run.js`), tổng hợp (`src/aggregate.js`) |
+| `benchmark/crosscheck/` | kiểm độc lập số official (mục "Kiểm lại số official") |
+| `results/` | raw output: `official/` (bộ số trong REPORT), `pilot/` (mặc định khi chạy lại), `pilot-r1/` (pilot máy Phúc), `calibration/` và `calibration-cpus/` (hiệu chỉnh query và `cpus`), `lock-tests/` (test lock mục 10–14) |
+| `CONTRACT.md`, `docs/` | contract giữa service và runner, nguồn (`docs/SOURCES.md`), phân tích kết quả (`docs/RESULT-ANALYSIS.md`), checklist pilot (`docs/PILOT-CHECKLIST.md`) |
+| `REPORT.md` | báo cáo |
+| `TALK.md`, `slides.pdf` | link video và người trình bày từng phần; slides |
+| `AI-LOG.md` | log AI của nhóm, tổng hợp từ `ai/<tên>/AI-LOG.md` của từng người |
+| `SELF_ASSESSMENT_REPORT.md` | bảng tự chấm |
 
 ## Môi trường đo chính thức
 

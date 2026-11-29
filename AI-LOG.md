@@ -1,6 +1,6 @@
 # AI-LOG — Seminar C5 (nhóm 23120328-23120409-23120410)
 
-File này tổng hợp log AI của cả ba thành viên. Mỗi người ghi log của phần mình trong `ai/<tên>/AI-LOG.md` trong suốt quá trình làm; dưới đây chép nguyên văn ba fragment đó (chỉ hạ một cấp heading), kèm hai bảng tóm tắt ở đầu. Mỗi entry theo mẫu Tool, Asked for, Kept, Changed, Rejected, By hand, Kiểm chứng. Mục **By hand** chỉ ghi việc người đó tự làm hoặc tự quyết định; thao tác của assistant không được ghi thành việc làm tay.
+File này tổng hợp log AI của cả ba thành viên. Mỗi người ghi log của phần mình trong `ai/<tên>/AI-LOG.md` trong suốt quá trình làm; dưới đây chép nguyên văn ba fragment đó (chỉ hạ một cấp heading), kèm hai bảng tóm tắt ở đầu. Mỗi entry theo mẫu Tool, Asked for, Kept, Changed, Rejected, By hand, Kiểm chứng. Mục **By hand** chỉ ghi việc người đó tự làm hoặc tự quyết định; thao tác của assistant không được ghi thành việc làm tay. Ba file kế hoạch nội bộ được nhắc trong log (`docs/ISSUES.md`, `docs/planning/context.md`, `docs/planning/decisions-and-contract.md`) đã gỡ khỏi bản nộp cuối; nội dung vẫn xem được trong lịch sử git (ví dụ `git show 0b3ef17:docs/ISSUES.md`).
 
 ## Tool nào dùng cho phần nào
 
@@ -29,7 +29,7 @@ Danh sách đầy đủ nằm ở cuối mỗi fragment bên dưới.
 
 ## Trần Quốc Vỹ (`ai/vy/AI-LOG.md`)
 
-Log của Vỹ cho phần mình dùng AI: brainstorm, kế hoạch, review thiết kế, contract, khung repo và chia task (Task 0 trong `docs/ISSUES.md`). Đây là một fragment trong thư mục `ai/`; ở Task 10 Vỹ tổng hợp các fragment của cả nhóm thành `AI-LOG.md` ở root. Bản này tổng hợp theo bước từ các phiên Codex và Claude ngày 2026-11-17 và các phiên Claude ngày 2026-11-19, 20, 22 (review PR, fresh clone, Task 6), không phải transcript. Thao tác assistant thực hiện không được ghi thành việc Vỹ làm tay; phần By hand chỉ ghi điều Vỹ tự làm hoặc tự quyết định.
+Log của Vỹ cho phần mình dùng AI: brainstorm, kế hoạch, review thiết kế, contract, khung repo và chia task (Task 0 trong `docs/ISSUES.md`). Đây là một fragment trong thư mục `ai/`; ở Task 10 Vỹ tổng hợp các fragment của cả nhóm thành `AI-LOG.md` ở root. Bản này tổng hợp theo bước từ các phiên Codex và Claude ngày 2026-11-17 và các phiên Claude ngày 2026-11-19, 20, 22 (review PR, fresh clone, Task 6), không phải transcript. Thao tác assistant thực hiện không được ghi thành việc Vỹ làm tay; phần By hand chỉ ghi điều Vỹ tự làm hoặc tự quyết định. Ba file kế hoạch nội bộ được nhắc trong log (`docs/ISSUES.md`, `docs/planning/context.md`, `docs/planning/decisions-and-contract.md`) đã gỡ khỏi bản nộp cuối; nội dung vẫn xem được trong lịch sử git (ví dụ `git show 0b3ef17:docs/ISSUES.md`).
 
 ### 2026-11-17 — Bàn giao kế hoạch ban đầu
 

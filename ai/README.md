@@ -10,4 +10,4 @@ Mỗi thành viên giữ log AI của phần mình trong thư mục riêng, theo
 
 Mỗi người tạo `ai/<tên>/AI-LOG.md`, thêm entry ngay khi dùng AI cho một task, ghi rõ Task nào, và không ghi thao tác assistant làm thành việc làm tay.
 
-`AI-LOG.md` ở root được **để trống** cho đến Task 10, khi Vỹ tổng hợp các fragment trong `ai/` thành bản nộp.
+`AI-LOG.md` ở root là bản tổng hợp các fragment trong `ai/`, dùng làm bản nộp.

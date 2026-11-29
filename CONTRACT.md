@@ -1,6 +1,6 @@
 # CONTRACT — service ↔ runner (v1.5, 22/11/2026)
 
-File này là nguồn sự thật duy nhất giữa `app/` (Vượng) và `benchmark/` (Phúc). Muốn đổi bất kỳ điều gì: sửa file này trong một PR, cả hai người cùng approve, tăng version ở dòng đầu. Vỹ giữ file.
+File này là nguồn sự thật duy nhất giữa service (`app/`) và runner (`benchmark/`). Mọi thay đổi đi qua PR và tăng version ở dòng đầu.
 
 Câu hỏi nghiên cứu (không sửa chữ):
 
@@ -159,7 +159,7 @@ Lock chỉ đúng với single-node Redis; không phải Redlock. Ghi vào limit
 | --- | --- | --- | --- |
 | `CACHE_TTL_MS` | 3000 | chung | `[calibrate]` phải dài hơn thời gian gửi hết 200 request (`burst_span_ms`, tối đa 100 ms); không cần dài hơn thời gian chờ xong của plain (p95 vài giây), vì lúc đó không còn request nào đọc cache |
 | `PG_POOL_MAX` | 10 | chung | mỗi instance |
-| `SEED_REVIEWS` | 300000 | chung | `[calibrate]` chỉnh độ nặng query; đo trên máy chuẩn (máy Vượng) 19/11: p50 33 ms, p90 39 ms |
+| `SEED_REVIEWS` | 300000 | chung | `[calibrate]` chỉnh độ nặng query; đo trên máy chuẩn 19/11: p50 33 ms, p90 39 ms |
 | `LOCK_LEASE_MS` | 5000 | riêng coalesced | phải lớn hơn thời gian query |
 | `WAIT_POLL_MS` | 5 | riêng coalesced | cố định, không jitter |
 | `WAIT_TIMEOUT_MS` | 2000 | riêng coalesced | hết thì fallback |
@@ -180,7 +180,7 @@ Giới hạn tài nguyên (`cpus`) cho từng container nằm trong `compose.yam
 
 Thứ tự lượt: 10 cặp xen kẽ (5 cặp `plain→coalesced`, 5 cặp `coalesced→plain`), xáo thứ tự bằng seed ghi trong config.
 
-**Phương án dự phòng 6 cặp:** chỉ dùng khi thiếu thời gian, quyết định chậm nhất 21/11 (trước khi chạy official), do Vỹ chốt sau khi hỏi Vượng và Phúc ở issue Task 5. Khi đó chạy 6 cặp (3 `plain→coalesced`, 3 `coalesced→plain`), vẫn xáo bằng seed, **không dưới 5 cặp**. Số cặp thực tế ghi trong `config.json` và REPORT, và REPORT nêu rõ là đã cắt.
+**Phương án dự phòng 6 cặp (không dùng; official chạy đủ 10 cặp):** chỉ dùng khi thiếu thời gian, quyết định chậm nhất 21/11 (trước khi chạy official). Khi đó chạy 6 cặp (3 `plain→coalesced`, 3 `coalesced→plain`), vẫn xáo bằng seed, **không dưới 5 cặp**. Số cặp thực tế ghi trong `config.json` và REPORT, và REPORT nêu rõ là đã cắt.
 
 ## 7. Định dạng log
 
@@ -201,14 +201,14 @@ Mỗi dòng `requests.jsonl`:
 
 `summary.json` tối thiểu: `mode, pair, run_id, queries_per_expiry, sum_db_queries_from_headers, p95_ms, p50_ms, max_ms, n_ok, n_error, burst_span_ms, hit_count, miss_query_count, miss_wait_count, miss_fallback_count, valid (bool), invalid_reasons (list)`.
 
-Tổng hợp cuối (Task 6): bộ aggregate `benchmark/src/aggregate.js` nhận thư mục `results/<kind>/` (`kind` = `pilot` hoặc `official`, theo `RESULTS_KIND`), đọc mọi `<run_id>/` bên trong và ghi hai file **cùng thư mục đó**:
+Tổng hợp cuối: bộ aggregate `benchmark/src/aggregate.js` nhận thư mục `results/<kind>/` (`kind` = `pilot` hoặc `official`, theo `RESULTS_KIND`), đọc mọi `<run_id>/` bên trong và ghi hai file **cùng thư mục đó**:
 
 | File | Nội dung |
 | --- | --- |
 | `results/<kind>/summary.csv` | một dòng mỗi lượt, gồm cả lượt `valid=false` (cột `valid`, `invalid_reasons`) |
 | `results/<kind>/report_table.md` | bảng dùng trong `REPORT.md`: p95 từng mode, `delta_p95_ms` theo cặp, median và min–max, số `miss-fallback` |
 
-Phân việc: runner (Task 4) chỉ ghi file của từng lượt như trên, rồi gọi aggregate ở cuối lệnh `docker compose run --rm benchmark` để in bảng ra màn hình; aggregate (Task 6) không chạy benchmark. Mọi con số trong report/slides phải truy được về dòng trong các file này.
+Runner chỉ ghi file của từng lượt như trên, rồi gọi aggregate ở cuối lệnh `docker compose run --rm benchmark` để in bảng ra màn hình; aggregate không chạy benchmark. Mọi con số trong report/slides phải truy được về dòng trong các file này.
 
 Quy ước: p95 = nearest-rank trên các request status 200. Thời gian ms, `delta_p95_ms = p95_coalesced − p95_plain` (âm nghĩa là p95 giảm). Giá trị `median của p95 từng lượt` và `median của chênh lệch từng cặp` được đặt tên riêng, không gộp.
 
@@ -236,9 +236,9 @@ Xem bảng checklist trong `docs/PILOT-CHECKLIST.md`. Contract coi là "đạt" 
 
 | Version | Ngày | Thay đổi |
 | --- | --- | --- |
-| 1.0 | 17/11/2026 | Bản đầu, theo quyết định D1–D12. |
-| 1.1 | 17/11/2026 | Theo review của Codex: (1) `/config` tách metadata (`instance`, `port`) khỏi `params` cần khớp; (2) fallback và query lặp ở coalesced giữ trong median chính, không còn là lý do loại lượt; (3) bỏ ngưỡng "plain gần 200 query". `SEED_REVIEWS` = 800000 sau khi đo query 34–40 ms (đo trên máy Vỹ; máy chuẩn sau đó chốt là máy Vượng, xem 1.4). |
-| 1.2 | 18/11/2026 | Theo đề xuất của Phúc ở issue #1: `summary.csv` và `report_table.md` được ghi vào `results/<kind>/` (pilot và official), không chỉ `results/official/`; làm rõ runner (Task 4) ghi dữ liệu từng lượt và gọi aggregate (Task 6) ở cuối lệnh. |
-| 1.3 | 18/11/2026 | Rút lịch: bản final xong 25/11 (hạn nộp chính thức 29/11 là dự phòng); pilot 20–21/11, đóng băng trước 22/11, official 22/11. Thêm phương án dự phòng 6 cặp ở mục 6 (theo review của Vượng). Không đổi API, định dạng log hay quy tắc đo. |
-| 1.4 | 19/11/2026 | Sửa câu chữ cho khớp code Task 2 (#16), theo review của Vượng và Vỹ: cách gọi query (tách bước lấy connection để đo pool wait, mục 3), phạm vi log `X-Request-Id` (mục 2), xử lý lỗi Redis (mục 4.5); pilot 20–21/11 ở đầu file và dòng 1.3. Calibrate hạ tầng (Task 3) trên máy chuẩn là máy Vượng: `SEED_REVIEWS` 800000 → 300000 vì 800000 cho query p50 85 ms (ngoài 20–50 ms); theo review của Vượng về bản Task 3: ví dụ body đổi `review_count` 80000 → 30000, ghi chú dòng 1.1 đo trên máy Vỹ. Không đổi API, định dạng log hay quy tắc đo. |
-| 1.5 | 22/11/2026 | Làm rõ `CACHE_TTL_MS` ở mục 5: "thời gian burst" nghĩa là thời gian gửi hết 200 request (`burst_span_ms`), không phải thời gian chờ xong của plain (p95 ~4 s trên máy chuẩn, đã đo ở Task 3). Giữ `CACHE_TTL_MS` = 3000. Không đổi API, định dạng log hay quy tắc đo. |
+| 1.0 | 17/11/2026 | Bản đầu. |
+| 1.1 | 17/11/2026 | Sau review: (1) `/config` tách metadata (`instance`, `port`) khỏi `params` cần khớp; (2) fallback và query lặp ở coalesced giữ trong median chính, không còn là lý do loại lượt; (3) bỏ ngưỡng "plain gần 200 query". `SEED_REVIEWS` = 800000 sau khi đo query 34–40 ms (đo trên máy fresh clone; máy chuẩn chốt sau, xem 1.4). |
+| 1.2 | 18/11/2026 | `summary.csv` và `report_table.md` được ghi vào `results/<kind>/` (pilot và official), không chỉ `results/official/`; làm rõ runner ghi dữ liệu từng lượt và gọi aggregate ở cuối lệnh. |
+| 1.3 | 18/11/2026 | Lịch: pilot 20–21/11, đóng băng trước 22/11, official 22/11. Thêm phương án dự phòng 6 cặp ở mục 6. Không đổi API, định dạng log hay quy tắc đo. |
+| 1.4 | 19/11/2026 | Sửa câu chữ cho khớp code service: cách gọi query (tách bước lấy connection để đo pool wait, mục 3), phạm vi log `X-Request-Id` (mục 2), xử lý lỗi Redis (mục 4.5); pilot 20–21/11 ở đầu file và dòng 1.3. Calibrate hạ tầng trên máy chuẩn: `SEED_REVIEWS` 800000 → 300000 vì 800000 cho query p50 85 ms (ngoài 20–50 ms); ví dụ body đổi `review_count` 80000 → 30000, ghi chú dòng 1.1 đo trên máy khác. Không đổi API, định dạng log hay quy tắc đo. |
+| 1.5 | 22/11/2026 | Làm rõ `CACHE_TTL_MS` ở mục 5: "thời gian burst" nghĩa là thời gian gửi hết 200 request (`burst_span_ms`), không phải thời gian chờ xong của plain (p95 ~4 s trên máy chuẩn, đo khi calibrate). Giữ `CACHE_TTL_MS` = 3000. Không đổi API, định dạng log hay quy tắc đo. |
