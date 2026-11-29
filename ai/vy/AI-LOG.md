@@ -148,6 +148,26 @@ Log của Vỹ cho phần mình dùng AI: brainstorm, kế hoạch, review thi�
   - Giới hạn: máy chạy là máy Vỹ, đã có sẵn image nền, nên chưa kiểm bước pull và `npm ci` lần đầu. Người chạy là AI, không phải người thật ngoài nhóm.
   - Chỗ README thiếu mà session đó tìm ra: không nói phải mở Docker Desktop trước khi chạy. Đã thêm một ý vào mục "Yêu cầu" của README (phần của Phúc).
 
+## 2026-11-23 đến 29/11 — Task 9: Slides, lời thoại và video
+
+- **Tool**: Claude (claude.ai artifact và Claude Code), trình duyệt Chrome (qua Claude in Chrome), GitHub CLI (`gh`).
+- **Asked for**: Bản đầu các slide phần Vỹ kèm speaker notes; đưa file pptx lên Google Slides để cả nhóm sửa chung và đăng link vào issue #11; giải thích lại toàn bộ C5 ("giải thích từng phần giúp tôi đi"); xem bộ slides cuối trên Canva để biết phần của Vỹ gồm slide nào; viết lời thoại ("nói rành mạch vừa đủ chứ không phải như giảng viên thuyết trình"); tiêu đề và mô tả YouTube.
+- **Kept**: 5 slide đầu (tiêu đề, cache stampede, giới hạn, khi nên tránh, khuyến nghị) kèm notes, dựng theo bảng khung slides ở issue #11. Bản Google Slides: Vượng và Phúc được mời quyền sửa, link chung chỉ cho xem vì repo public. Lời thoại cho slide 1–3 và 13–16 của bản Canva. Tiêu đề video.
+- **Changed**: Nhóm chuyển sang làm slides trên Canva; bản Canva có 16 slide, thêm slide 3 "Giải pháp" và slide 16 "Thank you" so với khung 14 slide. Vỹ nhận nói slide 3. Lời thoại viết lại theo nội dung bản Canva (slide 2 chỉ còn phần vấn đề, slide 13 chia 4 nhóm giới hạn). Vỹ bỏ phần mục lục có mốc thời gian trong mô tả video ("không cần mốc").
+- **Rejected**: Gửi pptx qua Zalo rồi ghép tay (Vỹ cân nhắc rồi chọn làm chung trên một nền tảng); để link "ai có link đều sửa được" trong issue public.
+- **By hand**: Vỹ quay phần trình bày của mình và đăng video lên YouTube (dùng tiêu đề Claude đề xuất). Bộ slides cuối do nhóm làm trên Canva. Vỹ cung cấp email Google của Phúc để mời, quyết định sửa slides sau khi quay ("bạn sửa rồi xuất lại đi") và tải PDF mới từ Canva.
+- **Kiểm chứng**: Claude đọc 16 trang `slides.pdf` và đối chiếu số trên slides với `results/official/report_table.md`, `summary.csv` và `results/lock-tests/20261119T054509Z/`: số query từng cặp (138, 115, 116, 165 ở cặp 1, 3, 7, 10), case 10–14, 79.2 ms và 198.3 ms đều khớp log. Phát hiện hai chỗ sai so với log: trang 10 ghi `~3696.12` "THAY ĐỔI p95" thiếu dấu âm (log −3696.122 ms, p95 giảm), trang 4 ghi "30000 reviews" trong khi bảng có 300000 dòng; ngoài ra chân slide còn ghi `x / 14` và bốn trang chưa điền đường dẫn log. Claude sửa trực tiếp trên Canva qua trình duyệt rồi đọc lại PDF mới để xác nhận; video giữ bản cũ và `TALK.md` ghi rõ khác biệt. Video kiểm bằng trình duyệt chưa đăng nhập: mở được, dài 472.7 s (7:52).
+
+## 2026-11-29 — Task 10: TALK.md, tổng hợp AI-LOG, tự chấm và ZIP
+
+- **Tool**: Claude (Claude Code), GitHub CLI (`gh`), Python.
+- **Asked for**: "Còn những gì nữa? hoàn thiện giúp tôi đi, cần gì thì báo tôi."
+- **Kept**: `TALK.md` (link video, người trình bày từng phần, bảng đối chiếu với yêu cầu video của đề); `slides.pdf`; `AI-LOG.md` ở root gộp ba fragment (giữ nguyên văn từng fragment, thêm bảng tool theo phần và bảng lỗi assistant tiêu biểu); bản nháp `SELF_ASSESSMENT_REPORT.md` chấm theo mô tả từng band của rubric; cập nhật trạng thái Task 8–10 trong `docs/ISSUES.md` và bảng "Cấu trúc" trong README.
+- **Changed**: Xem phần quyết định của Vỹ trong bảng tự chấm và PR của Task 9–10.
+- **Rejected**: Chưa có.
+- **By hand**: Vỹ quyết định điểm tự chấm và mức trừ cho việc REPORT vượt 3 trang, và tự nộp ZIP bằng tài khoản trường.
+- **Kiểm chứng**: Mọi đường dẫn nêu trong `TALK.md` và bảng tự chấm đều tồn tại trong repo. ZIP được tạo từ bản clone mới của `main` và kiểm có thư mục `.git`.
+
 ## Lỗi assistant được phát hiện trong quá trình làm
 
 | # | Lỗi | Assistant | Cách phát hiện | Cách sửa |
@@ -166,3 +186,5 @@ Log của Vỹ cho phần mình dùng AI: brainstorm, kế hoạch, review thi�
 | 12 | Báo cáo của subagent thiếu hoặc sai: nói `redis` mới nhất là 6.2.1 (thực tế 6.3.1), không tìm được ngày EOL của Node 22 và không xác nhận được hỗ trợ của Redis 7.4 | Claude (subagent) | Vỹ nghi ngờ kết quả, Claude đọc lại bằng trình duyệt và npm registry | dùng dữ liệu đọc lại: 6.3.1; Node 22 EOL 2027-04-30; Redis 7.4.x được hỗ trợ theo SECURITY.md |
 | 13 | Bản đầu skeleton Task 8 tự chia giới hạn 3 trang thành số từ tối đa cho từng mục và yêu cầu Phúc rút mục 4, làm như đề ưu tiên viết ngắn | Claude | Vỹ đọc comment bàn giao và yêu cầu ưu tiên đủ, dễ hiểu | bỏ giới hạn số từ trong comment (issue #10); giới hạn 3 trang chỉ kiểm khi ghép, cắt chỗ trùng trước, không cắt phần giải thích |
 | 14 | `docs/SOURCES.md` (PR #24) ghi mọi `#N` chỉ checklist trong `app/test/calibrate-query.mjs` và `app/test/lock-tests.mjs` đã đổi thành "mục N", nhưng diff chỉ sửa một chuỗi và một comment; các comment khác vẫn là `#10`–`#14` | Claude | Lần soát cuối Task 8: `git grep` các `#N` trên `main` rồi so với diff của PR #24 | sửa câu trong `docs/SOURCES.md` cho đúng phạm vi đã sửa; comment trong file code giữ nguyên vì GitHub không tự gắn link ở đó |
+| 15 | Bản nháp comment đăng link Google Slides vào issue #11 (repo public) có ghi email Google của Vượng và Phúc | Claude | Lệnh đăng bị cơ chế kiểm tra quyền của Claude Code chặn vì lộ thông tin cá nhân | bỏ email khỏi comment rồi mới đăng |
+| 16 | Speaker notes bản đầu của slide giới hạn, khi nên tránh, khuyến nghị dài khoảng 150–170 chữ mỗi slide, đọc mất khoảng 1 phút, trong khi khung chỉ cho 35–45 giây | Claude | Claude ước lượng lại thời lượng khi Vỹ hỏi kế hoạch quay | viết lại lời thoại ngắn hơn theo bản Canva |
