@@ -1,5 +1,4 @@
-# Owner: Vượng (stanza `benchmark`: Phúc, qua PR có Vượng review)
-# Image pin theo tag cụ thể + digest (Task 3, kiểm 19/11/2026 bằng `docker image inspect`):
+# Image pin theo tag cụ thể + digest (kiểm 19/11/2026 bằng `docker image inspect`):
 #   postgres:16 = 16.16, redis:7 = 7.4.12, node:22-alpine (app/Dockerfile) = 22.23.5 / Alpine 3.24.4.
 name: c5-cache-stampede
 

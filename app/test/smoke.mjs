@@ -1,4 +1,4 @@
-// Smoke test Task 2 trên stack Docker đang chạy (tiêu chí "Xong khi" của #4).
+// Smoke test service trên stack Docker đang chạy.
 // Chạy: `npm run test:smoke` trong app/ (cần `docker compose up -d --wait app1 app2` trước).
 import { PORTS, product, redisCli, sleep, targetCalls } from './lib.mjs';
 import crypto from 'node:crypto';

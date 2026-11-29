@@ -14,7 +14,7 @@ Nhóm 23120328-23120409-23120410 · Seminar C5 · Repo: https://github.com/2609-
 
 ## Chưa làm được
 
-- `REPORT.md` vượt giới hạn tối đa 3 trang của đề (khoảng 3500 từ, in A4 khoảng 10 trang). Nhóm chọn giữ phần giải thích thay vì cắt (quyết định ngày 23/11, `docs/ISSUES.md` Task 8).
+- `REPORT.md` vượt giới hạn tối đa 3 trang của đề (khoảng 3500 từ, in A4 khoảng 10 trang). Nhóm chọn giữ phần giải thích thay vì cắt (quyết định ngày 23/11).
 - Chỉ đo một hot key ở một mức tải (200 request) trên một máy; chưa đo tải thấp, nhiều key nóng, cluster hay failover (`REPORT.md` mục 6).
 - Hai điểm trong kết quả chưa giải thích được: vì sao chỉ 4/10 lượt `plain` có request đọc được cache, và khoảng 65 ms ở request vị trí p95 của `coalesced` (`REPORT.md` mục 4 và 6.1).
 - Tiến độ trễ so với kế hoạch: slides, video và bộ nộp xong ngày 29/11 thay vì 24–25/11.

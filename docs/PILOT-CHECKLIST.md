@@ -1,6 +1,6 @@
 # Pilot checklist (20–21/11)
 
-Service và runner xong 20/11 nên pilot thực tế chạy 20–21/11. Hạ tầng (`SEED_REVIEWS`, `cpus`) calibrate xong 20/11 (Task 3); các giá trị `[calibrate]` khác (`CACHE_TTL_MS`, lease, poll…) chốt trong pilot rồi đóng băng trước 22/11.
+Service và runner xong 20/11 nên pilot thực tế chạy 20–21/11. Hạ tầng (`SEED_REVIEWS`, `cpus`) calibrate xong 20/11; các giá trị `[calibrate]` khác (`CACHE_TTL_MS`, lease, poll…) chốt trong pilot rồi đóng băng trước 22/11.
 
 Điền kết quả và đường dẫn tới `results/pilot-r1/<run_id>/` cho mỗi dòng. Chỉ khi tất cả pass mới đóng băng các giá trị `[calibrate]` và chạy official.
 
@@ -25,17 +25,17 @@ Service và runner xong 20/11 nên pilot thực tế chạy 20–21/11. Hạ t�
 
 Không chỉnh `SEED_REVIEWS`, burst hay TTL để plain "gần 200" hoặc để coalesced "đẹp hơn". Chỉ chỉnh khi mục 5 (burst chồng lấn) hoặc mục 9 (độ nặng query) không đạt, và ghi lý do vào log pilot.
 
-## Calibrate hạ tầng (Task 3, 19/11/2026)
+## Calibrate hạ tầng (19/11/2026)
 
 - **Máy chuẩn:** máy Vượng — AMD Ryzen 7 H 260 (8 nhân / 16 luồng), RAM 31.3 GB, Windows 11 Home 10.0.26200, Docker Engine 29.9.3 (Docker Desktop, WSL2, VM 16 CPU, 16.4 GB), Compose v5.7.0. Máy thứ hai (fresh clone): máy Vỹ.
 - **`SEED_REVIEWS`: 800000 → 300000.** Lý do: mục 9 không đạt ở 800000 trên máy chuẩn (p50 84.9 ms). Ngày 17/11 mức 800000 cho 34–40 ms trên máy Vỹ, nên số dòng seed phụ thuộc máy và phải đo lại trên máy chuẩn.
 - **`cpus`: giữ mặc định** (postgres 2, mỗi app 1, redis 1, benchmark 1). Runner `PAIRS=2` với seed 300000 (thư mục sạch): 4/4 lượt hợp lệ; plain 200 query/lượt, p95 4066–4191 ms; coalesced 1 query/lượt, p95 135–177 ms; `burst_span_ms` 27–66 (≤ 100). Evidence: `results/calibration-cpus/`.
 - **Image pin** (tag cụ thể + digest, kiểm 19/11): `postgres:16.16`, `redis:7.4.12`, `node:22.23.5-alpine` (Alpine 3.24.4) — xem `compose.yaml` và `app/Dockerfile`.
 - Lưu ý cho pilot: plain p95 (~4.1–4.2 s) dài hơn `CACHE_TTL_MS` 3000; contract mục 5 ghi TTL "phải dài hơn thời gian burst". Cần xem lại khi chốt TTL trong pilot.
-- Evidence `results/calibration-cpus/` và `results/lock-tests/` là lần chạy lại sau review của Vượng: lần đầu `PAIRS=1` và `PAIRS=2` ghi chung thư mục nên pair 1 bị trùng, và `lock-tests.mjs` chưa dọn stack khi lỗi giữa chừng (nay mỗi case chạy trong `try/finally`).
+- Evidence `results/calibration-cpus/` và `results/lock-tests/` là lần chạy lại sau review: lần đầu `PAIRS=1` và `PAIRS=2` ghi chung thư mục nên pair 1 bị trùng, và `lock-tests.mjs` chưa dọn stack khi lỗi giữa chừng (nay mỗi case chạy trong `try/finally`).
 - Chạy lại: `cd app && npm run calibrate` (mục 9), `npm run test:lock` (mục 10–14), `npm test` (nhánh lỗi, không cần Docker), `npm run test:smoke`.
-- **Đổi seed phải dựng lại DB** (Vượng phát hiện khi review bản Task 3): Postgres dùng anonymous volume và Compose giữ volume đó khi tạo lại container, nên đổi `SEED_REVIEWS` rồi `docker compose up` vẫn dùng DB cũ (đã kiểm: đổi sang 50000 rồi `up`, bảng vẫn 300000 dòng). Đổi seed thì chạy `docker compose down -v` trước.
-- **Healthcheck Postgres qua TCP** (`pg_isready -h 127.0.0.1`; Claude phát hiện khi kiểm điểm trên của Vượng): trước đây Postgres báo healthy khi `db/init` còn đang seed (đã thấy `count(*) = 0` ngay sau healthy); sau khi sửa, ngay khi healthy đã có đủ 300000 dòng.
+- **Đổi seed phải dựng lại DB**: Postgres dùng anonymous volume và Compose giữ volume đó khi tạo lại container, nên đổi `SEED_REVIEWS` rồi `docker compose up` vẫn dùng DB cũ (đã kiểm: đổi sang 50000 rồi `up`, bảng vẫn 300000 dòng). Đổi seed thì chạy `docker compose down -v` trước.
+- **Healthcheck Postgres qua TCP** (`pg_isready -h 127.0.0.1`): trước đây Postgres báo healthy khi `db/init` còn đang seed (đã thấy `count(*) = 0` ngay sau healthy); sau khi sửa, ngay khi healthy đã có đủ 300000 dòng.
 
 ## Kết quả Pilot (`PAIRS=5`, `RESULTS_KIND=pilot-r1`, máy Phúc, 22/11/2026)
 

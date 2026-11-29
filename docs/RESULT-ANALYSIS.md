@@ -1,4 +1,4 @@
-# Phân tích kết quả official (Task 6)
+# Phân tích kết quả official
 
 Nguồn số liệu: `results/official/` (20 lượt, 10 cặp, commit `3682b13`, máy chuẩn). Mọi số dưới đây được tính lại độc lập bằng `benchmark/crosscheck/crosscheck.mjs`, không import `benchmark/src/aggregate.js`. Bản đầy đủ có `run_id` và số dòng trong log: `results/official/crosscheck_report.md`.
 
@@ -21,7 +21,7 @@ Script đọc `requests.jsonl`, `snapshots/before.json`, `snapshots/after.json` 
 
 Rồi đối chiếu với `summary.json` từng lượt, `summary.csv` và `report_table.md`.
 
-**Kết quả: PASS.** 20/20 lượt hợp lệ, 10/10 cặp đủ hai mode, mọi số khớp `aggregate.js`. Không có điểm lệch cần báo Phúc sửa.
+**Kết quả: PASS.** 20/20 lượt hợp lệ, 10/10 cặp đủ hai mode, mọi số khớp `aggregate.js`. Không có điểm lệch.
 
 Hai điều `aggregate.js` làm mà contract chưa ghi, nên cần ghi vào README hoặc REPORT:
 - `median_query_ms` chỉ tính trên request có chạy query (`db_queries > 0`); waiter của coalesced không chạy query nên bị loại.

@@ -1,4 +1,4 @@
-// Helper chung cho các script kiểm thử Task 3. Chạy trên host (cần Docker Compose và Node >= 22).
+// Helper chung cho các script kiểm thử (calibrate, test lock, smoke). Chạy trên host (cần Docker Compose và Node >= 22).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
