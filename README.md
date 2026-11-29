@@ -166,10 +166,11 @@ Các script trong `app/test/` kiểm riêng service và lock, không cần để
 | `benchmark/crosscheck/` | Vỹ | kiểm độc lập số official (mục "Kiểm lại số official") |
 | `results/` | Phúc | raw output: `official/` (bộ số trong REPORT), `pilot/` (mặc định khi chạy lại), `pilot-r1/` (pilot máy Phúc), `calibration/` và `calibration-cpus/` (hiệu chỉnh query và `cpus`), `lock-tests/` (test lock mục 10–14) |
 | `CONTRACT.md`, `docs/` | Vỹ | contract, nguồn (`docs/SOURCES.md`), phân tích kết quả (`docs/RESULT-ANALYSIS.md`), checklist pilot |
-| `TALK.md`, `slides.pdf`, `SELF_ASSESSMENT_REPORT.md` | Vỹ | bộ nộp, thêm ở Task 9–10 |
+| `TALK.md`, `slides.pdf` | Vỹ ghép, cả ba trình bày | link video và người trình bày từng phần; slides dùng trong video |
+| `SELF_ASSESSMENT_REPORT.md`, `AI-LOG.md` | Vỹ | bảng tự chấm; log AI tổng hợp từ `ai/<tên>/AI-LOG.md` |
 | `README.md` | Phúc (mục "Kiểm lại số official": Vỹ; "Test phụ": Vượng) | hướng dẫn chạy, điền môi trường đo |
 | `REPORT.md` | cả ba (mỗi người viết phần của mình), Vỹ ghép | xem `docs/ISSUES.md` |
-| `ai/<tên>/AI-LOG.md` | từng người | log AI riêng; `AI-LOG.md` ở root do Vỹ tổng hợp ở Task 10 |
+| `ai/<tên>/AI-LOG.md` | từng người | log AI riêng của từng người (nguồn của `AI-LOG.md` ở root) |
 
 ## Môi trường đo chính thức
 

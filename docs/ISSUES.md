@@ -1,6 +1,6 @@
 # Issue board C5 (v5, 18/11/2026)
 
-12 issue. Task 0–7 đã xong (issue #1, #4–#9 đã đóng); Task 8–11 đang mở. Mỗi mục là một GitHub issue: assignee, milestone. **Quy ước:** title của issue và PR viết bằng tiếng Anh (cột "Title" bên dưới); description và nội dung viết bằng tiếng Việt cho dễ đọc. Việc nhỏ (review, README, AI-LOG…) nằm trong checklist của task lớn, không tách issue riêng.
+12 issue. Task 0–10 đã xong (issue #1, #4–#12 đã đóng); Task 11 (red team) đang mở. Mỗi mục là một GitHub issue: assignee, milestone. **Quy ước:** title của issue và PR viết bằng tiếng Anh (cột "Title" bên dưới); description và nội dung viết bằng tiếng Việt cho dễ đọc. Việc nhỏ (review, README, AI-LOG…) nằm trong checklist của task lớn, không tách issue riêng.
 
 | Mốc | Hạn | Nội dung |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Xong khi: tính lại độc lập được các con số chính từ `requests.
 
 Xong khi: không còn finding mở; mỗi claim về version có link kèm ngày đọc.
 
-## Task 8: REPORT và README — Vỹ giữ, cả ba viết phần mình — M4 24/11
+## Task 8: REPORT và README — Vỹ giữ, cả ba viết phần mình — M4 24/11 — ĐÃ XONG
 
 - Vượng: Setup, baseline và thay đổi, thiết kế lock, giới hạn của lock.
 - Phúc: Kết quả, spread, README (điền môi trường đo).
@@ -103,20 +103,24 @@ Xong khi: không còn finding mở; mỗi claim về version có link kèm ngày
 
 Xong khi: đủ mục theo đề, số trùng log, một người ngoài làm theo README chạy được `PAIRS=1`.
 
-## Task 9: Slides và video — cả ba, Vỹ ghép — M4 24/11
+## Task 9: Slides và video — cả ba, Vỹ ghép — M4 24/11 — ĐÃ XONG
 
 - Mỗi người làm slides và quay phần của mình; Vỹ dựng bộ khung chung, ghép, đối chiếu headline với report.
 - Video ≤ 8 phút, mở đầu bằng câu hỏi, cho thấy phép đo hoặc log, nêu số liệu chính kèm đơn vị và spread, kết thúc bằng khuyến nghị; link vào `TALK.md`.
 
 Xong khi: `slides.pdf` và video xong, ai cũng có phần trình bày.
 
-## Task 10: AI-LOG, tự chấm, ZIP và nộp — Vỹ — M5 25/11
+Kết quả: video 7:52 (https://youtu.be/G95NjvDDeFQ), `slides.pdf` 16 trang làm trên Canva, người trình bày từng phần ghi trong `TALK.md`. Lịch thực tế trễ hơn mốc 24–25/11.
+
+## Task 10: AI-LOG, tự chấm, ZIP và nộp — Vỹ — M5 25/11 — ĐÃ XONG
 
 - Mỗi người giữ fragment trong `ai/<tên>/AI-LOG.md` (xem `ai/README.md`), ghi Changed, Rejected, lỗi assistant phát hiện. Vỹ tổng hợp ba fragment thành `AI-LOG.md` ở root, giữ trung thực phần By hand của từng người.
 - `SELF_ASSESSMENT_REPORT.md`: mỗi tiêu chí kèm evidence; tổng khớp `<total>` trong tên ZIP.
 - Đóng gói ZIP có `.git` tên `23120328-23120409-23120410_<total>.zip`; kiểm repo public, link video, fresh clone cuối; nộp bằng tài khoản `<StudentID>@student.hcmus.edu.vn`; đăng Facebook nếu tham gia bình chọn.
 
 Xong khi: ZIP đã kiểm và **được nộp ngày 25/11**. Hạn 29/11 22:00 chỉ dùng nếu có sự cố khi nộp.
+
+Kết quả: nộp trước hạn 29/11 22:00 (mốc 25/11 bị trễ cùng Task 9).
 
 ## Task 11: Red team — cả ba — M6 02/12 22:00
 
